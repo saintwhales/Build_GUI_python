@@ -1,9 +1,11 @@
 from tkinter import *
 from tkinter.ttk import *
+from tkinter import ttk
 
 root = Tk()
 root.title = "Food Menu"
 root.geometry("600x400")
+root.configure(bg="red")
 
 Label(root, text="Email").place(x=50, y=50)
 Label(root, text="Password").place(x=50, y=80)
@@ -35,6 +37,10 @@ s3 = Spinbox(root, values=("Ice Cream", "Ice Lolly", "Brownie", "Cake", "None"))
 s3.place(x=200, y=260)
 
 
+progress = Progressbar(root, orient=HORIZONTAL, length=100, mode="determinate")
+progress.place(x=240, y=340)
+
+
 def save_order():
     email = email_entry.get()
     password = password_entry.get()
@@ -43,6 +49,42 @@ def save_order():
     dessert = s3.get()
     print("Email:", email)
     print("Password:", password)
+    print("Food:", food)
+    print("Drink:", drink)
+    print("Dessert:", dessert)
+
+    import time
+
+    progress["value"] = 10
+    root.update_idletasks()
+    time.sleep(1)
+
+    progress["value"] = 30
+    root.update_idletasks()
+    time.sleep(1)
+
+    progress["value"] = 40
+    root.update_idletasks()
+    time.sleep(1)
+
+    progress["value"] = 67
+    root.update_idletasks()
+    time.sleep(1)
+
+    progress["value"] = 99
+    root.update_idletasks()
+    time.sleep(1)
+
+    progress["value"] = 100
+
+
+submit_btn = ttk.Button(
+    root,
+    text="Submit Order",
+    width=30,
+    command=save_order,
+)
+submit_btn.place(x=150, y=300)
 
 
 root.mainloop()
