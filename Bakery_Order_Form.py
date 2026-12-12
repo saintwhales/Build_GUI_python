@@ -6,7 +6,9 @@ root = Tk()
 root.title = "Bakery Order Form"
 root.geometry("600x400")
 
-Label(root, text="Breakfast Menu").place(x=240, y=20)
+Label(root, text="Breakfast Menu", font=("Times New Roman", 30, "bold")).place(
+    x=220, y=20
+)
 
 Label(root, text="Donuts(£2):").place(x=150, y=90)
 Label(root, text="Muffins(£3):").place(x=150, y=120)
